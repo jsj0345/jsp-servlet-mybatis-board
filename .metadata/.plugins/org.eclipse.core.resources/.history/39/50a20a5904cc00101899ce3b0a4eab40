@@ -1,0 +1,62 @@
+package com.kh.mybatis.board.controller;
+
+import java.io.IOException;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+import com.kh.mybatis.board.model.service.BoardService;
+
+
+@WebServlet("/list.bo")
+public class BoardListController extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+       
+    
+    public BoardListController() {
+        super();
+    }
+
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		
+		//현재 페이지 수 (위치)
+		int currentPage = Integer.parseInt(request.getParameter("currentPage"));
+		
+		//가지고 있는 총 게시글 개수
+		//board-mapper(boardMapper) / alias = Board
+		int listCount = new BoardService().listCount();
+		
+		//한 페이지에서 보여질 개수 (5개로 지정) 
+		int boardLimit = 5;
+		
+		
+		//페이징바를 몇개까지 보여줄지 개수
+		int pageLimit = 10; 
+		
+		//계산 처리시 보여질 끝 페이지 수 (endPage보다 작을 수 있음)
+		int maxPage = 0; // 예를 들어서 페이징 바를 10개까지 표현되게끔 했는데 55개까지 있다하면 50개까진 10개씩 보여주고 나머지 5개에서 끝을 의미함.!
+		
+		//페이징 처리시 보여질 시작 페이지 수
+		int startPage = 0;
+		
+		//페이징 처리시 보여질 끝 페이지 수
+		int endPage = 0; // 페이징 바를 10개씩 표현되게 한다는 가정하에 55개까지 있으면 endpage는 55개가 있다 하더라도 60임.
+		
+		
+		//페이징처리에 필요한 값들을 담아 전달할 수 있는 객체 준비하기
+		
+		
+		
+		
+		request.getRequestDispatcher("/WEB-INF/views/board/boardListView.jsp").forward(request, response);
+	}
+
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		
+		doGet(request, response);
+	}
+
+}

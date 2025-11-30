@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration
+  PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+  
+  <settings>
+    <!-- settings : Mybatis 구동시 선언할 설정들 넣을 태그 -->
+    <!-- java에서 null값이 전달될때 DB에서도 null로 인식할 수 있도록 하는 설정 -->
+    <setting name="jdbcTypeForNull" value="NULL"/>
+  </settings>
+  
+  <!-- typeAliases : VO/DTO 클래스들의 풀 클래스명을 짧게 쓸 수 있도록 설정하는 별칭 영역-->
+  
+  <typeAliases>
+     <typeAlias type="com.kh.mybatis.member.model.vo.Member" alias="Member"/> <!-- 별칭부여 -->
+     <typeAlias type="com.kh.mybatis.board.model.vo.Board" alias="Board"/>
+  </typeAliases>
+  
+  <!-- 
+  <typeAliases>
+     <typeAlias type="com.kh.mybatis.member.model.vo.Member" alias="Member"></typeAlias>
+     <typeAlias type="com.kh.mybatis.board.model.vo.Board" alias="Board></typeAlias>
+  </typeAliases>
+   -->
+   
+  <!-- 
+  (비유) Entity -> 주민등록등본 전체
+           VO -> 등본 안에 들어있는 "주소","생년월일"같은 개별 정보
+           DTO -> 화면에서 필요한 것만 뽑은 "요약본"
+            
+   -->
+  
+  <!-- DB환경 설정 -->
+  <environments default="development">
+    <environment id="development">
+        
+        <!-- 
+           transactionManager type
+           -트랜잭션 처리를 직접 할지 마이바티스 외부 프레임워크에게 위임할지 설정
+           -type = "JDBC" : 트랜잭션을 직접 관리 (개발자)
+           -type = "MANAGED" : 트랜잭션을 위임
+        
+         -->
+       <transactionManager type="JDBC"></transactionManager> 
+        
+      
+       <!-- 
+         dataSource : DB 접속 정보를 담는 태그
+         type : "POOLED/UNPOOLED" 설정을 할 수 있음 (Connection Pool 사용 여부)
+         -POOLED : Connection pool을 이용하겠다 (생성된 Connection 재사용-시간 및 자원 절약)
+         -UNPOOLED : Connection pool을 이용하지 않겠다.(매번 재생성-자원 소모)
+        -->
+    
+       <dataSource type="POOLED">
+         <property name="driver" value="oracle.jdbc.OracleDriver"/>
+         <property name="url" value="jdbc:oracle:thin:@localhost:1521:xe"/>
+         <property name="username" value="MYBATIS"/>
+         <property name="password" value="MYBATIS"/>
+       </dataSource> 
+       
+       <!-- 
+          DataSource ds = new DataSource();
+          ds.setDriver("oracle.jdbc.OracleDriver"); 
+          ds.setUrl("jdbc:oracle:thin:@localhost:1521:xe")....
+        -->
+       
+    
+    
+    </environment>
+  
+  </environments>
+  
+  <!-- 실행할 매퍼구문의 위치 설정 -->
+  
+  <mappers>
+     
+     <mapper resource="/resources/mappers/member-mapper.xml"></mapper>
+     <mapper resource="/resources/mappers/board-mapper.xml"></mapper>
+  
+  </mappers>
+  
+  <!-- 
+  	 mapper resource="..."는 classPath 기준 경로임.
+     
+     classPath가 무엇인가?
+     
+     프로젝트 안에서 컴파일된 리소스 파일이 위치하는 경로
+
+     디폴트 경로를 src/main/webapp/WEB-INF/classes 
+     
+     Mybatis는 위 아래 경로만 보니까..
+     
+     실제로 내 폴더에서 확인하면 
+     
+     classes 아래에 있으므로 /resources/mappers/member-mapper.xml이라 적음.
+   -->
+  
+  
+  
+</configuration>
+
+
+<!--
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration
+  PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+
+  <settings>
+     settings : Mybatis 구동시 선언할 설정들 넣을 태그
+     java에서 null값이 전달될때 DB에서도 null로 인식할 수 있도록 하는 설정
+     setting name="jdbcTypeForNull" value="NULL"
+  </settings>
+  
+  typeAliases : VO/DTO 클래스들의 풀 클래스명을 짧게 쓸 수 있도록 설정하는 별칭 영역
+  
+  <typeAliases>
+      <typeAlias type="com.kh.mybatis.member.model.vo.Member" alias="Member"/>
+      <typeAlias type="com.kh.mybatis.board.model.vo.Board" alias="Board"/>
+  </typeAliases>   
+  
+  DB환경 설정
+  <environments default="development">
+     <environment id="development">
+       
+       transactionManager type
+       -트랜잭션 처리를 직접 할지 마이바티스 외부 프레임워크에게 위임할지 설정
+       -type = "JDBC" : 트랜잭션을 직접 관리 (개발자)
+       -type = "MANAGED" : 트랜잭션을 위임. 
+       
+       <transactionManager type="JDBC"></transactionanager>
+       
+       dataSource: DB 접속 정보를 담는 태그
+       type:"POOLED/UNPOOLED" 설정을 할 수 있음 (Connection Pool 사용 여부)
+       -POOLED: Connection pool을 이용하겠다. (생성된 connection 재사용-시간 및 자원 절약)
+       -UNPOOLED: Connection pool을 이용하지 않겠다.(매번 재생성-자원 소모) 
+       
+       <dataSource type="POOLED">
+         <property name="driver" value="oracle.jdbc.OracleDriver"/>
+         <property name="url" value="jdbc:oracle:thin:@localhost:1521:xe"/>
+         <property name="username" value="MYBATIS"/>
+         <property name="password" value="MYBATIS"/>
+       </dataSource>   
+       
+       </dataSource>
+    
+  <mappers>
+     <mapper resource="/resources/mappers/member-mapper.xml"></mapper>
+     <mapper resource="/resources/mappers/board-mapper.xml"></mapper>
+     mapper resource="..."는 classPath 기준 경로임.
+     
+     classPath가 무엇인가?
+     
+     프로젝트 안에서 컴파일된 리소스 파일이 위치하는 경로
+
+     디폴트 경로를 src/main/webapp/WEB-INF/classes 
+     
+     Mybatis는 위 아래 경로만 보니까..
+     
+     실제로 내 폴더에서 확인하면 
+     
+     classes 아래에 있으므로 /resources/mappers/member-mapper.xml이라 적으면된다.
+     
+     <mapper resource="resources/mappers/board-mapper.xml"></mapper>
+     
+     
+       
+     
+         
+
+
+
+
+ -->

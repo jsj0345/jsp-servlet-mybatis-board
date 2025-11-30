@@ -1,0 +1,27 @@
+package com.kh.mybatis.member.model.service;
+
+import org.apache.ibatis.session.SqlSession;
+
+import com.kh.mybatis.common.Template;
+import com.kh.mybatis.member.model.vo.Member;
+
+//연결객체 담당 클래스
+public class MemberService {
+	
+	
+	//로그인 메소드
+	public void loginMember(Member m) {
+		
+		//sqlSession 받아오기(Connection 역할)
+		SqlSession sqlSession = Template.getSqlSession();
+		
+		System.out.println("확인");
+		
+		
+		
+	}
+	
+	
+
+
+}

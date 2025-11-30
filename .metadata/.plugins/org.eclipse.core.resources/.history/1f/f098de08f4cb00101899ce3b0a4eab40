@@ -1,0 +1,13 @@
+package com.kh.mybatis.board.model.dao;
+
+import org.apache.ibatis.session.SqlSession;
+
+public class BoardDao {
+
+	public int listCount(SqlSession sqlSession) {
+		int listCount = sqlSession.selectOne("boardMapper.boardlistCount");
+		
+		return listCount; 
+	}
+
+}

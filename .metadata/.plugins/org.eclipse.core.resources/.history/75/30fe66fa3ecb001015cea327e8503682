@@ -1,0 +1,40 @@
+package com.kh.mybatis.member.controller;
+
+import java.io.IOException;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+
+
+@WebServlet("/logout.me")
+public class MemberLogoutController extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+       
+    public MemberLogoutController() {
+        super();
+        
+    }
+
+	
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		
+		//내가 추가한 부분. 
+		HttpSession session = request.getSession(); // 기존에 있던거 갖고오기.
+		
+		session.removeAttribute("loginMember");
+		
+		response.sendRedirect(request.getContextPath());
+		
+	}
+
+	
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		
+		doGet(request, response);
+	}
+
+}

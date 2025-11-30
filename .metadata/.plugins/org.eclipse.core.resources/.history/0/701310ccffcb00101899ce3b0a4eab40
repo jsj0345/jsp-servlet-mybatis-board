@@ -1,0 +1,25 @@
+package com.kh.mybatis.board.model.service;
+
+import org.apache.ibatis.session.SqlSession;
+
+import com.kh.mybatis.board.model.dao.BoardDao;
+import com.kh.mybatis.common.Template;
+
+public class BoardService {
+	
+	private BoardDao dao = new BoardDao();
+	
+	public int listCount() {
+		
+		//SqlSession 받아오기
+		SqlSession sqlSession = Template.getSqlSession();
+		
+		int listCount = dao.listCount(sqlSession);
+		
+		sqlSession.close();
+		
+		return listCount;
+		
+	}
+
+}

@@ -1,0 +1,48 @@
+package com.kh.mybatis.board.controller;
+
+import java.io.IOException;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+import com.kh.mybatis.board.model.service.BoardService;
+
+
+@WebServlet("/list.bo")
+public class BoardListController extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+       
+    
+    public BoardListController() {
+        super();
+    }
+
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		
+		//현재 페이지 수 (위치)
+		int currentPage = Integer.parseInt(request.getParameter("currentPage"));
+		
+		//가지고 있는 총 게시글 개수
+		//board-mapper(boardMapper) / alias = Board
+		int listCount = new BoardService().listCount();
+		
+		System.out.println(currentPage);
+		System.out.println(listCount);
+		//한 페이지에서 보여질 개수
+		
+		//페이징바를 몇개까지 보여줄지 개수
+		
+		
+		
+		request.getRequestDispatcher("/WEB-INF/views/board/boardListView.jsp").forward(request, response);
+	}
+
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		
+		doGet(request, response);
+	}
+
+}

@@ -1,0 +1,25 @@
+package com.kh.mybatis.common;
+
+import org.apache.ibatis.session.SqlSession;
+
+//마이바티스에게 명령을 내릴때 필요한 sqlSession 객체 준비하기
+public class Template {
+	
+	public static SqlSession getSqlSession() {
+		
+		//mybatis-config 에서 설정한 db정보를 이용하여 sqlSession 객체를 생성하고 반환받기
+		SqlSession sqlSession = null; 
+		
+		//파일 경로를 찾을땐 컴파일될때의 기준으로 찾아야함. (class 파일 경로를 찾아야함!) 
+		
+		String resource = "";
+		
+		
+		
+		
+		
+	}
+	
+	
+
+}

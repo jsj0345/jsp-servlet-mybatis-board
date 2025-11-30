@@ -1,0 +1,50 @@
+package com.kh.mybatis.member.controller;
+
+import java.io.IOException;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+import com.kh.mybatis.member.model.service.MemberService;
+import com.kh.mybatis.member.model.vo.Member;
+
+
+@WebServlet("/login.me")
+public class LoginController extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+       
+    
+    public LoginController() {
+        super();
+    }
+
+	
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		
+		response.getWriter().append("Served at: ").append(request.getContextPath());
+	}
+
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		
+		request.setCharacterEncoding("UTF-8");
+		
+		String userId = request.getParameter("userId");
+		String userPwd = request.getParameter("userPwd");
+		
+		//service에 데이터 전달 및 요청
+		//마이바티스 구문은 매개변수 전달이 하나만 가능하기 때문에 데이터가 여러개일 경우 하나의 묶음으로 처리하여 요청하기
+		Member m = new Member();
+		
+		m.setUserId(userId);
+		m.setUserPwd(userPwd);
+		
+		new MemberService().loginMember(m);
+		
+		
+		
+	}
+
+}

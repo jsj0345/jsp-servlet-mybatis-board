@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration
+  PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+  
+  <settings>
+    <!-- settings : Mybatis 구동시 선언할 설정들 넣을 태그 -->
+    <!-- java에서 null값이 전달될때 DB에서도 null로 인식할 수 있도록 하는 설정 -->
+    <setting name="jdbcTypeForNull" value="NULL"/>
+  
+  </settings>
+  
+</configuration>
